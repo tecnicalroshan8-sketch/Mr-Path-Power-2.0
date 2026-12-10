@@ -2,17 +2,13 @@ services:
   - type: web
     name: mr-path-power
     runtime: python
-    plan: starter
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app
     healthCheckPath: /health
-    disk:
-      name: mr-path-power-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: DATABASE_PATH
-        value: /var/data/mr_path_power.db
+        value: /tmp/mr_path_power.db
       - key: SECRET_KEY
         generateValue: true
       - key: ADMIN_USERNAME
