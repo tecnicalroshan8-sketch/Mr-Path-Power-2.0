@@ -1,9 +1,12 @@
-import os, sqlite3, secrets, datetime
+import os, sqlite3, secrets, datetime, shutil
 from functools import wraps
 from flask import Flask, request, redirect, url_for, session, render_template, flash, abort
 
 BASE=os.path.dirname(os.path.abspath(__file__))
 DB=os.environ.get('DATABASE_PATH', os.path.join(BASE,'mr_path_power.db'))
+os.makedirs(os.path.dirname(DB) or BASE, exist_ok=True)
+if not os.path.exists(DB):
+    shutil.copy2(os.path.join(BASE, 'mr_path_power.db'), DB)
 app=Flask(__name__)
 app.secret_key=os.environ.get('SECRET_KEY') or secrets.token_hex(32)
 ADMIN_USER=os.environ.get('ADMIN_USERNAME','admin')
